@@ -27,6 +27,9 @@ vim.pack.add({
     -- Themes
     { src = "https://github.com/rebelot/kanagawa.nvim", version = vim.version.range("*") },
 
+    -- Markdown rendering
+    { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim", version = vim.version.range("*") },
+
     -- AI
     { src = "https://github.com/folke/sidekick.nvim", version = vim.version.range("2.*") },
 
@@ -45,4 +48,5 @@ require("plugins.animate")
 require("plugins.surround")
 require("plugins.ai")
 require("plugins.statusline")
+require("plugins.markdown")
 require("plugins.sidekick")

@@ -27,6 +27,7 @@ Using a leader mapping rather than a `Ctrl` pair is deliberate: inside `tmux` wi
 | `<leader>E` | File Explorer | Toggle `mini.files` (cwd) |
 | `<leader>sg` | Copy Link | Copy Sourcegraph link to clipboard |
 | `<leader>yp` | Copy Path | Copy relative filepath to clipboard |
+| `<leader>um` | Toggle Markdown | Turn in-buffer markdown rendering on/off for the current buffer |
 
 ### Picker (`fzf-lua`)
 | Key | Action |
@@ -320,6 +321,17 @@ A minimal statusline showing the current mode, git branch, diff summary (via `mi
 
 ### Animations (`mini.animate`)
 Cursor movement, scrolling, and window resize/open/close are animated automatically. No keymaps or setup required day-to-day; if the animations aren't to your taste, adjust or disable them in `lua/plugins/animate.lua`.
+
+### Markdown Rendering (`render-markdown.nvim`)
+Markdown files are rendered in place: headings, code blocks, tables, checkboxes, callouts and
+bullets get styled via virtual text. The file on disk is never changed.
+
+*   **Toggle**: Press `<leader>um` to switch rendering off/on for the current buffer. Handy when you need to see the raw syntax.
+*   **Editing**: Rendering only applies in normal, command and terminal mode. In insert and visual mode you see the raw markdown, so editing and selecting are unaffected. In normal mode the cursor line also shows raw text.
+*   **Real files only**: Hover/doc popups (`<leader>i`, completion docs) are deliberately **not** rendered. Their size is computed in `lua/plugins/lsp.lua`, and they keep treesitter highlighting only. To change this, remove the `overrides.buftype.nofile` block in `lua/plugins/markdown.lua`.
+*   **Requirements**: The treesitter `markdown` parser (installed in `treesitter.lua`) and `mini.icons`.
+
+Reference: `:help render-markdown` and `:RenderMarkdown` for subcommands.
 
 ### 📋 Remote Clipboard Sync (SSH + Tmux)
 This configuration implements automatic, high-performance clipboard synchronization from this remote headless Neovim session to your local system clipboard over SSH and Tmux using **OSC 52 escape sequences**.
