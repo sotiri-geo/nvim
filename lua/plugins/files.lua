@@ -13,6 +13,13 @@ minifiles.setup({
         width_focus = 30, 
         width_preview = 45,
     },
+    mappings = {
+        -- Default is `L`. Open the entry under the cursor and close the explorer when it is
+        -- a file. Normal mode only (mini.files maps it with `nowait`, buffer-local), so
+        -- insert-mode <CR> still makes a newline when creating/renaming entries. Note that
+        -- `L` is now unmapped in the explorer and falls back to Vim's "bottom of window".
+        go_in_plus = "<CR>",
+    },
     options = {
         -- Whether to delete permanently or move into a module-specific trash
         permanent_delete = false,

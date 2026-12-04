@@ -304,6 +304,7 @@ Reference: `:help MiniAi`.
 ### File System Management (`mini.files`)
 *   **Toggle**: Press `<leader>e` to open relative to the current file, or `<leader>E` to open from the project root (cwd).
 *   **Navigation**: Use standard movement keys. It includes a **preview window** on the right.
+*   **Open**: Press **`<CR>`** (i.e. Enter) on a file to open it in the buffer and close the explorer (on a directory it steps into it). This replaces the plugin default of `L`, which is now unmapped. Lowercase `l` still opens a file *without* closing the explorer; `h` goes up a directory.
 *   **Editing**: You can rename, create, or move files by editing the text in the explorer buffer and saving it (**`:w`**).
 
 ### Recent Files (`fzf-lua`)
